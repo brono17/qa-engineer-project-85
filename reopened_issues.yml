@@ -1,6 +1,1 @@
----
-# Проверен баг #2360 : There is no way for the losing player to check their code.
-# Результат: баг исправлен, регрессии нет.
-# Скриншоты: https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/8.JPG, https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/9.JPG
 issues: []
-
