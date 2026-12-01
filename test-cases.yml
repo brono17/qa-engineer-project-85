@@ -27,33 +27,7 @@
   prerequisites: |
     Игра против бота создана
   test-data: |
-    Задача = rect_area
-    Код решения: return width * length;
-  steps:
-    - Ввести код решения в редактор
-    - Нажать кнопку "Запустить"
-  expected-result: |
-    Все тесты пройдены (30/30), пользователь видит сообщение о победе
-  screenshot: |
-    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/2.JPG
-
-- summary: |
-    Проверка поражения в игре (если не успел решить задачу)
-  requirement: |
-    Пользователь должен видеть результат игры (победа или поражение)
-  prerequisites: |
-    Игра против бота создана
-  test-data: |
-    Задача = rect_area
-    Код решения: не введен или введен неверно
-  steps:
-    - Не вводить код (или ввести неверный)
-    - Дождаться окончания времени
-  expected-result: |
-    Пользователь видит сообщение о поражении
-  screenshot: |
-    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/1.JPG
-
+    Задача = rect_area---
 - summary: |
     Проверка отображения главной страницы с рейтингом и турнирами
   requirement: |
@@ -67,10 +41,48 @@
   expected-result: |
     Отображается главная страница с турнирами, рейтингом и списком игр
   screenshot: |
-    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/5.JPG
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/1.JPG
 
 - summary: |
-    Проверка отображения поражения с низким результатом (1/30)
+    Проверка процесса игры против бота
+  requirement: |
+    Пользователь должен иметь возможность создать игру против бота и видеть процесс
+  prerequisites: |
+    Пользователь авторизован на сайте
+  test-data: |
+    Уровень = 1 звезда
+    Тип игры = With a bot
+    Задача = rect_area
+  steps:
+    - Нажать кнопку "Create a game"
+    - Выбрать уровень сложности (1 звезда)
+    - Выбрать тип игры "With a bot"
+    - Выбрать задачу "rect_area"
+    - Нажать кнопку "Create Battle"
+  expected-result: |
+    Открывается игровое поле с редактором кода, чатом и тестами (30/30)
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/2.JPG
+
+- summary: |
+    Проверка победы над ботом в игре
+  requirement: |
+    Пользователь должен иметь возможность решить задачу и победить бота
+  prerequisites: |
+    Игра против бота создана
+  test-data: |
+    Задача = rect_area
+    Код решения: return width * length;
+  steps:
+    - Ввести код решения в редактор
+    - Нажать кнопку "Запустить"
+  expected-result: |
+    Все тесты пройдены (30/30), пользователь видит сообщение о победе
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/3.JPG
+
+- summary: |
+    Проверка поражения в игре с низким результатом (1/30)
   requirement: |
     Пользователь должен видеть результат игры (победа или поражение)
   prerequisites: |
@@ -86,3 +98,20 @@
     Пользователь видит сообщение о поражении с результатом 1/30
   screenshot: |
     https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/4.JPG
+
+- summary: |
+    Проверка поражения в игре с нулевым результатом (0/1)
+  requirement: |
+    Пользователь должен видеть результат игры (победа или поражение)
+  prerequisites: |
+    Игра против бота создана
+  test-data: |
+    Задача = rect_area
+    Код решения: не введен
+  steps:
+    - Не вводить код
+    - Дождаться окончания времени
+  expected-result: |
+    Пользователь видит сообщение о поражении (0/1)
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/5.JPG
