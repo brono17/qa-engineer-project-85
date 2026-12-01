@@ -53,10 +53,8 @@ Codebattle — это игра, в которой два программист�
 
 ## Скриншоты тестирования
 
-## Скриншоты тестирования
-
-- [Главная страница Codebattle (турниры и рейтинг)](https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/5.JPG)
+- [Главная страница Codebattle (турниры и рейтинг)](https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/1.JPG)
 - [Процесс игры (редактор кода, чат, тесты 30/30)](https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/2.JPG)
 - [Победа над ботом (тесты 30/30)](https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/3.JPG)
-- [Поражение (тесты 0/1)](https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/1.JPG)
 - [Поражение (тесты 1/30, «Айл би бэк»)](https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/4.JPG)
+- [Поражение (тесты 0/1)](https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/5.JPG)
