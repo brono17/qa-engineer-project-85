@@ -27,7 +27,16 @@
   prerequisites: |
     Игра против бота создана
   test-data: |
-    Задача = rect_area---
+    Задача = rect_area
+    Код решения: return width * length;
+  steps:
+    - Ввести код решения в редактор
+    - Нажать кнопку "Запустить"
+  expected-result: |
+    Все тесты пройдены (30/30), пользователь видит сообщение о победе
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/2.JPG
+
 - summary: |
     Проверка отображения главной страницы с рейтингом и турнирами
   requirement: |
