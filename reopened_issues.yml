@@ -1,0 +1,4 @@
+---
+# Проверен баг #2360 (https://github.com/hexlet-codebattle/codebattle/issues/2360) : There is no way for the losing player to check their code.
+# Результат: баг исправлен, регрессии нет.
+issues: []
