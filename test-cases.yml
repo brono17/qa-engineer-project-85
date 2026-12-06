@@ -1,41 +1,160 @@
 ---
-- summary: |
-    Проверка создания игры против бота
-  requirement: |
-    Пользователь должен иметь возможность создать игру против бота
-  prerequisites: |
-    Пользователь авторизован на сайте
-  test-data: |
-    Уровень = 1 звезда
-    Тип игры = With a bot
-    Задача = rect_area
-  steps:
-    - Нажать кнопку "Create a game"
-    - Выбрать уровень сложности (1 звезда)
-    - Выбрать тип игры "With a bot"
-    - Выбрать задачу "rect_area"
-    - Нажать кнопку "Create Battle"
-  expected-result: |
-    Открывается игровое поле с редактором кода и задачей rect_area
-  screenshot: |
-    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/3.JPG
+# --- Регистрация и авторизация ---
 
 - summary: |
-    Проверка победы над ботом в игре
+    Проверка регистрации нового пользователя (через GitHub)
   requirement: |
-    Пользователь должен иметь возможность решить задачу и победить бота
+    Пользователь должен иметь возможность зарегистрироваться через GitHub
   prerequisites: |
-    Игра против бота создана
+    Пользователь не авторизован
   test-data: |
-    Задача = rect_area
-    Код решения: return width * length;
+    Не требуются
   steps:
-    - Ввести код решения в редактор
-    - Нажать кнопку "Запустить"
+    - Нажать "Sign up"
+    - Выбрать "Sign up with GitHub"
+    - Подтвердить авторизацию
   expected-result: |
-    Все тесты пройдены (30/30), пользователь видит сообщение о победе
+    Пользователь успешно зарегистрирован и авторизован
   screenshot: |
-    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/2.JPG
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/1.JPG
+
+- summary: |
+    Проверка входа через GitHub (существующий аккаунт)
+  requirement: |
+    Пользователь должен иметь возможность войти через GitHub
+  prerequisites: |
+    Пользователь зарегистрирован
+  test-data: |
+    Не требуются
+  steps:
+    - Нажать "Sign in"
+    - Выбрать "Sign in with GitHub"
+    - Подтвердить авторизацию
+  expected-result: |
+    Пользователь успешно авторизован
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/1.JPG
+
+- summary: |
+    Проверка входа через Discord
+  requirement: |
+    Пользователь должен иметь возможность войти через Discord
+  prerequisites: |
+    Пользователь зарегистрирован
+  test-data: |
+    Не требуются
+  steps:
+    - Нажать "Sign in"
+    - Выбрать "Sign in with Discord"
+    - Подтвердить авторизацию
+  expected-result: |
+    Пользователь успешно авторизован
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/1.JPG
+
+- summary: |
+    Проверка валидации никнейма (кириллица и спецсимволы недопустимы)
+  requirement: |
+    Никнейм должен содержать только латинские буквы, цифры, - и _
+  prerequisites: |
+    Открыта страница регистрации
+  test-data: |
+    Никнейм = "йлдпуйэцфвф"
+  steps:
+    - Ввести никнейм "йлдпуйэцфвф"
+    - Нажать "Зарегистрироваться"
+  expected-result: |
+    Появляется сообщение об ошибке: "Никнейм должен начинаться с латинской буквы..."
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/1.JPG
+
+- summary: |
+    Проверка валидации пароля (менее 8 символов)
+  requirement: |
+    Пароль должен содержать не менее 8 символов
+  prerequisites: |
+    Открыта страница регистрации
+  test-data: |
+    Пароль = "12345"
+  steps:
+    - Ввести пароль "12345"
+    - Нажать "Зарегистрироваться"
+  expected-result: |
+    Появляется сообщение об ошибке: "Пароль должен содержать не менее 8 символов"
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/1.JPG
+
+- summary: |
+    Проверка валидации паролей (несовпадение password и confirm password)
+  requirement: |
+    Пароли должны совпадать
+  prerequisites: |
+    Открыта страница регистрации
+  test-data: |
+    Пароль = "password123"
+    Подтверждение пароля = "password456"
+  steps:
+    - Ввести пароль "password123"
+    - Ввести подтверждение "password456"
+    - Нажать "Зарегистрироваться"
+  expected-result: |
+    Появляется сообщение об ошибке: "Пароли должны совпадать"
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/1.JPG
+
+- summary: |
+    Проверка валидации email (без символа @)
+  requirement: |
+    Email должен содержать символ @
+  prerequisites: |
+    Открыта страница регистрации
+  test-data: |
+    Email = "testexample.com"
+  steps:
+    - Ввести email "testexample.com"
+    - Нажать "Зарегистрироваться"
+  expected-result: |
+    Появляется сообщение об ошибке: "Должен начинаться и заканчиваться латинской буквой или цифрой"
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/1.JPG
+
+- summary: |
+    Проверка входа с неверным паролем
+  requirement: |
+    При неверном пароле пользователь должен получить сообщение об ошибке
+  prerequisites: |
+    Пользователь зарегистрирован
+  test-data: |
+    Email = "test@example.com"
+    Пароль = "wrongpassword"
+  steps:
+    - Ввести email "test@example.com"
+    - Ввести пароль "wrongpassword"
+    - Нажать "Sign In"
+  expected-result: |
+    Появляется сообщение об ошибке: "Invalid email or password"
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/1.JPG
+
+- summary: |
+    Проверка входа с несуществующим email
+  requirement: |
+    При несуществующем email пользователь должен получить сообщение об ошибке
+  prerequisites: |
+    Пользователь не зарегистрирован
+  test-data: |
+    Email = "nonexistent@example.com"
+    Пароль = "password123"
+  steps:
+    - Ввести email "nonexistent@example.com"
+    - Ввести пароль "password123"
+    - Нажать "Sign In"
+  expected-result: |
+    Появляется сообщение об ошибке: "Invalid email or password"
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/1.JPG
+
+# --- Главная страница ---
 
 - summary: |
     Проверка отображения главной страницы с рейтингом и турнирами
@@ -52,16 +171,19 @@
   screenshot: |
     https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/1.JPG
 
+# --- Игра против бота ---
+
 - summary: |
-    Проверка процесса игры против бота
+    Проверка создания игры против бота
   requirement: |
-    Пользователь должен иметь возможность создать игру против бота и видеть процесс
+    Пользователь должен иметь возможность создать игру против бота
   prerequisites: |
     Пользователь авторизован на сайте
   test-data: |
     Уровень = 1 звезда
     Тип игры = With a bot
     Задача = rect_area
+    Язык = JavaScript
   steps:
     - Нажать кнопку "Create a game"
     - Выбрать уровень сложности (1 звезда)
@@ -69,7 +191,7 @@
     - Выбрать задачу "rect_area"
     - Нажать кнопку "Create Battle"
   expected-result: |
-    Открывается игровое поле с редактором кода, чатом и тестами (30/30)
+    Открывается игровое поле с редактором кода и задачей rect_area
   screenshot: |
     https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/2.JPG
 
@@ -82,6 +204,7 @@
   test-data: |
     Задача = rect_area
     Код решения: return width * length;
+    Язык = JavaScript
   steps:
     - Ввести код решения в редактор
     - Нажать кнопку "Запустить"
@@ -99,6 +222,7 @@
   test-data: |
     Задача = rect_area
     Код решения: неверный (тесты 1/30)
+    Язык = JavaScript
   steps:
     - Ввести неверный код
     - Нажать кнопку "Запустить"
@@ -117,10 +241,118 @@
   test-data: |
     Задача = rect_area
     Код решения: не введен
+    Язык = JavaScript
   steps:
     - Не вводить код
     - Дождаться окончания времени
   expected-result: |
     Пользователь видит сообщение о поражении (0/1)
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/5.JPG
+
+# --- Игра с реальным игроком ---
+
+- summary: |
+    Проверка создания игры с реальным игроком (With other users)
+  requirement: |
+    Пользователь должен иметь возможность создать игру со случайным игроком
+  prerequisites: |
+    Пользователь авторизован на сайте
+  test-data: |
+    Уровень = 1 звезда
+    Тип игры = With other users
+    Задача = rect_area
+    Язык = JavaScript
+    Игрок = случайный пользователь (например, phamthaihabh-del)
+  steps:
+    - Нажать кнопку "Create a game"
+    - Выбрать уровень сложности (1 звезда)
+    - Выбрать тип игры "With other users"
+    - Выбрать задачу "rect_area"
+    - Нажать кнопку "Create Battle"
+    - Дождаться подключения случайного игрока
+  expected-result: |
+    Создается игра, начинается поиск случайного игрока, после подключения открывается игровое поле
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/2.JPG
+
+- summary: |
+    Проверка победы над реальным игроком
+  requirement: |
+    Пользователь должен иметь возможность решить задачу быстрее реального игрока
+  prerequisites: |
+    Игра с реальным игроком создана, игрок подключился
+  test-data: |
+    Задача = rect_area
+    Код решения: return width * length;
+    Язык = JavaScript
+  steps:
+    - Ввести код решения в редактор
+    - Нажать кнопку "Запустить"
+  expected-result: |
+    Все тесты пройдены (30/30), пользователь видит сообщение о победе
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/3.JPG
+
+# --- Игра с другом ---
+
+- summary: |
+    Проверка создания игры с другом (With a friend)
+  requirement: |
+    Пользователь должен иметь возможность создать игру с другом
+  prerequisites: |
+    Пользователь авторизован на сайте
+  test-data: |
+    Уровень = 1 звезда
+    Тип игры = With a friend
+    Задача = rect_area
+    Язык = JavaScript
+  steps:
+    - Нажать кнопку "Create a game"
+    - Выбрать уровень сложности (1 звезда)
+    - Выбрать тип игры "With a friend"
+    - Выбрать задачу "rect_area"
+    - Нажать кнопку "Create Battle"
+  expected-result: |
+    Создается игра, появляется ссылка для приглашения друга
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/2.JPG
+
+# --- Завершение игры: сдаться ---
+
+- summary: |
+    Проверка завершения игры по кнопке "Сдаться"
+  requirement: |
+    Пользователь должен иметь возможность сдаться в игре
+  prerequisites: |
+    Игра создана (против бота или игрока)
+  test-data: |
+    Задача = rect_area
+    Язык = JavaScript
+  steps:
+    - Начать игру
+    - Нажать кнопку "Сдаться"
+  expected-result: |
+    Игра завершается, пользователь видит сообщение о поражении
+  screenshot: |
+    https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/4.JPG
+
+# --- Завершение игры: по времени ---
+
+- summary: |
+    Проверка завершения игры по таймеру
+  requirement: |
+    Игра должна завершаться по истечении времени
+  prerequisites: |
+    Игра создана, таймер запущен
+  test-data: |
+    Задача = rect_area
+    Язык = JavaScript
+  steps:
+    - Начать игру
+    - Не вводить код
+    - Дождаться окончания времени
+  expected-result: |
+    Игра завершается, пользователь видит сообщение о поражении
   screenshot: |
     https://github.com/brono17/qa-engineer-project-85/blob/main/screenshots/5.JPG
